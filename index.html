@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinícius — A Very Good Boy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fdf8f2;
+      --warm-white: #fffcf8;
+      --charcoal: #1a1a1a;
+      --dark-brown: #2c1a0e;
+      --amber: #c97d2a;
+      --amber-light: #e8a44a;
+      --red: #b83232;
+      --red-light: #d04444;
+      --sand: #e8d5b0;
+      --stone: #8c7b6a;
+      --muted: #6b5e52;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--charcoal);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('IMG_9759.jpeg');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.45) saturate(0.8);
+      transform: scale(1.03);
+      transition: transform 8s ease-out;
+    }
+
+    .hero:hover .hero-bg { transform: scale(1.0); }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 40%,
+        rgba(13,13,13,0.6) 70%,
+        #0d0d0d 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 2rem 6rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--amber-light);
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      color: var(--sand);
+      opacity: 0.85;
+      margin-top: 1rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.5;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+
+    .scroll-hint svg { color: var(--sand); }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+
+    /* ── BIO ── */
+    .bio-section {
+      background: var(--charcoal);
+      padding: 6rem 0;
+    }
+
+    .bio-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .bio-photo {
+      position: relative;
+    }
+
+    .bio-photo img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .bio-photo-accent {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      right: 12px;
+      bottom: 12px;
+      border: 1px solid var(--amber);
+      border-radius: 2px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .bio-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .bio-text h2 em {
+      font-style: italic;
+      color: var(--amber-light);
+    }
+
+    .bio-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #c8bdb4;
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+    }
+
+    .bio-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--amber-light);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-top: 0.3rem;
+    }
+
+    /* ── TRAITS ── */
+    .traits-section {
+      background: #141414;
+      padding: 5rem 0;
+    }
+
+    .traits-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-top: 3rem;
+    }
+
+    .trait-card {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      background: #141414;
+      transition: background 0.3s;
+    }
+
+    .trait-card:last-child { border-right: none; }
+    .trait-card:hover { background: #1c1c1c; }
+
+    .trait-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .trait-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .trait-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--stone);
+    }
+
+    /* ── GALLERY ── */
+    .gallery-section {
+      background: var(--charcoal);
+      padding: 6rem 0;
+    }
+
+    .gallery-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .gallery-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .gallery-header h2 em {
+      font-style: italic;
+      color: var(--amber-light);
+    }
+
+    .gallery-count {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stone);
+      padding-bottom: 0.4rem;
+    }
+
+    /* Masonry-style grid */
+    .gallery-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      columns: 3;
+      column-gap: 12px;
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease, filter 0.4s ease;
+      filter: brightness(0.92) saturate(0.9);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+      filter: brightness(1.0) saturate(1.1);
+    }
+
+    /* ── ADVENTURES ── */
+    .adventures-section {
+      background: #0d0d0d;
+      padding: 6rem 0;
+    }
+
+    .adventures-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .adventures-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 3rem;
+    }
+
+    .adventures-inner h2 em {
+      font-style: italic;
+      color: var(--amber-light);
+    }
+
+    .adventure-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .adventure-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      aspect-ratio: 4/5;
+    }
+
+    .adventure-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: brightness(0.7) saturate(0.85);
+    }
+
+    .adventure-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.85) saturate(1.0);
+    }
+
+    .adventure-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
+    }
+
+    .adventure-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+    }
+
+    .adventure-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .adventure-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      background: var(--charcoal);
+      padding: 7rem 2rem;
+      text-align: center;
+    }
+
+    .quote-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      line-height: 0.6;
+      color: var(--amber);
+      opacity: 0.4;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1.55;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    cite {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stone);
+      font-style: normal;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+    }
+
+    .footer-name em {
+      font-style: italic;
+      color: var(--amber-light);
+    }
+
+    .footer-tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-top: 0.5rem;
+    }
+
+    .footer-paw {
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+      opacity: 0.3;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.93);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 2px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 1.5rem;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .bio-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .gallery-grid {
+        columns: 2;
+      }
+
+      .bio-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .gallery-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        columns: 1;
+      }
+
+      .traits-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Lisboa &nbsp;·&nbsp; Portugal &nbsp;·&nbsp; O Melhor Vira-Lata de Portugal</p>
+      <h1 class="hero-title"><em>Vinícius</em></h1>
+      <p class="hero-subtitle">The most gorgeous vira-lata in all of Portugal.</p>
+    </div>
+    <div class="scroll-hint">
+      <span>scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- BIO -->
+  <section class="bio-section">
+    <div class="bio-inner">
+      <div class="bio-photo">
+        <div class="bio-photo-accent"></div>
+        <img src="4d29e682-1a41-4db8-b30a-91bcbeafe14d.jpg" alt="Vinícius portrait" loading="lazy" />
+      </div>
+      <div class="bio-text">
+        <p class="section-label">About</p>
+        <h2>Meet <em>Vinícius.</em></h2>
+        <p>
+          The most gorgeous <em style="font-style:italic; color: var(--amber-light);">vira-lata</em> in all of Portugal. He goes by Vini. He has amber eyes that catch the light like polished copper, a glossy black coat that shines in the Lisbon sun, and a white chest patch that makes him look perpetually dressed for a special occasion.
+        </p>
+        <p>
+          Born to explore, Vini has left paw prints on Atlantic beaches, mountain trails, cobblestone miradouros, and every café terrace that would have him. His red harness has been through all of it.
+        </p>
+        <p>
+          He is curious, soulful, and relentlessly enthusiastic — about walks, about bones, about nut bags hanging from trees, about life. A dog who finds adventure in everything and brings joy to everyone he meets.
+        </p>
+        <div class="bio-stats">
+          <div class="stat-item">
+            <span class="stat-value">∞</span>
+            <span class="stat-label">Walks taken</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">🦴</span>
+            <span class="stat-label">Bones enjoyed</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">10/10</span>
+            <span class="stat-label">Very good boy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAITS -->
+  <section class="traits-section">
+    <div class="traits-inner">
+      <p class="section-label">Personality</p>
+      <div class="traits-grid">
+        <div class="trait-card">
+          <div class="trait-icon">🌊</div>
+          <div class="trait-title">Beach Boy</div>
+          <div class="trait-desc">Sand on the nose, eyes on the horizon. He stares into the Atlantic like he's got answers.</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-icon">🏔️</div>
+          <div class="trait-title">Mountain Boy</div>
+          <div class="trait-desc">Happily perches on picnic tables above valleys, surveying his kingdom with quiet dignity.</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-icon">😁</div>
+          <div class="trait-title">Smiling Boy</div>
+          <div class="trait-desc">That open-mouthed smile. You'll see it on walks, at cafés, and whenever something exciting happens.</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-icon">🐾</div>
+          <div class="trait-title">Walking Boy</div>
+          <div class="trait-desc">Cobblestones, trams, viewpoints — Lisbon is his playground, and he knows every corner of it.</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-icon">🛋️</div>
+          <div class="trait-title">Lazy Lazy Boy</div>
+          <div class="trait-desc">Equally skilled at lounging in his bed with profound, melancholy eyes. Balance is everything.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="gallery-header">
+      <div>
+        <p class="section-label">Gallery</p>
+        <h2>Life in <em>pictures.</em></h2>
+      </div>
+      <span class="gallery-count">20 photos</span>
+    </div>
+    <div class="gallery-grid" id="gallery">
+      <div class="gallery-item"><img src="93164bab-54ce-490b-a79c-fceb58a44007.jpg" alt="Vini smiling indoors" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_2662.jpeg" alt="Vini at the beach" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_0730.jpeg" alt="Vini close-up" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_1719.jpeg" alt="Vini at Lisbon viewpoint" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_9530.jpeg" alt="Vini walking the beach" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_0045.jpeg" alt="Vini sitting indoors" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_7587.jpeg" alt="Vini with sandy nose at beach" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_4241.jpeg" alt="Vini on cobblestones" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_9322.jpeg" alt="Vini in the mountains" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_8728.jpeg" alt="Vini at home with guitar" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_5497.jpeg" alt="Vini investigating nut bag" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_5872.jpeg" alt="Vini indoors curious look" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_0196.jpeg" alt="Vini on mountain deck" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_1437.jpeg" alt="Vini smiling on the street" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_9234.jpeg" alt="Vini at beach wearing sweater" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_6998.jpeg" alt="Vini rolling in grass with bone" loading="lazy" /></div>
+      <div class="gallery-item"><img src="8fc0fbde-7c4b-4c88-8bb5-1c3bab49b300.jpg" alt="Vini sunbathing on cushion" loading="lazy" /></div>
+      <div class="gallery-item"><img src="IMG_9759.jpeg" alt="Vini at the river in Lisbon" loading="lazy" /></div>
+      <div class="gallery-item"><img src="24EF1835-98D1-470E-9C50-88AA47B5B2C1.jpg" alt="Vini resting in dog bed, black and white" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- ADVENTURES SPOTLIGHT -->
+  <section class="adventures-section">
+    <div class="adventures-inner">
+      <p class="section-label">Adventures</p>
+      <h2>Favourite <em>places.</em></h2>
+      <div class="adventure-list">
+        <div class="adventure-card">
+          <img src="IMG_2662.jpeg" alt="Atlantic Ocean" loading="lazy" />
+          <div class="adventure-overlay"></div>
+          <div class="adventure-info">
+            <div class="adventure-tag">Atlantic Coast</div>
+            <div class="adventure-name">The Open Sea</div>
+          </div>
+        </div>
+        <div class="adventure-card">
+          <img src="IMG_0196.jpeg" alt="Mountain trails" loading="lazy" />
+          <div class="adventure-overlay"></div>
+          <div class="adventure-info">
+            <div class="adventure-tag">Serra</div>
+            <div class="adventure-name">Mountain Views</div>
+          </div>
+        </div>
+        <div class="adventure-card">
+          <img src="IMG_1719.jpeg" alt="Lisbon waterfront" loading="lazy" />
+          <div class="adventure-overlay"></div>
+          <div class="adventure-info">
+            <div class="adventure-tag">Lisboa</div>
+            <div class="adventure-name">By the Tejo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <div class="quote-inner">
+      <span class="quote-mark">"</span>
+      <blockquote>
+        Dogs are our link to paradise. They don't know about evil, jealousy or discontent. To sit with a dog on a hillside on a glorious afternoon is to be back in Eden, where doing nothing was not boring — it was peace.
+      </blockquote>
+      <cite>— Milan Kundera</cite>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name"><em>Vinícius</em></div>
+    <div class="footer-tagline">O melhor vira-lata de Portugal &nbsp;·&nbsp; Lisboa</div>
+    <div class="footer-paw">🐾</div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
